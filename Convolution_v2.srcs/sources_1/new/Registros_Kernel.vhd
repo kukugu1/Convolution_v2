@@ -2,7 +2,7 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use work.constantes_pkg.all;
 
-entity Registros_Kernel is
+entity Registros_Kernel is -- FDRE
     generic (
         Data_length : integer := 8;
         NUM_REGS    : integer := 27   -- número de registros del banco (índices 0 a NUM_REGS-1)

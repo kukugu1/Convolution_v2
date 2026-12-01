@@ -12,7 +12,8 @@ entity Control_Bus_in is
         Not_WAIT               : in std_logic;
         Bus_valid_Size         : in std_logic_vector(2 downto 0);
         kernel, Padding        : in std_logic_vector(1 downto 0);
-        rst, CAP, SEL, T_ready : out std_logic;
+        rst_RPS, rst_VD        : out std_logic; 
+        CAP, SEL, T_ready      : out std_logic;
         EN_1K, EN_1M           : buffer std_logic
     );
 end Control_Bus_in;
@@ -22,7 +23,7 @@ architecture Behavioral of Control_Bus_in is
     type estados is(ini,E1,E2,E3,E4,E5,E6,E7,E8,E9,
                     E10,E11,E12,E13,E14,E15,E16,E17,E18,E19,
                     E20,E21,E22,E23,E24,E25,E26,E27,E28,E29,
-                    E30,E31,E32,E33,E34,E35);
+                    E30,E31,E32,E33,E34,E35,E36,E37);
                     
     signal Est  : estados;
     signal x, y : integer range 0 to 132;
@@ -62,7 +63,8 @@ begin
             if Not_WAIT = '1' then
                 case Est is
                     when ini =>
-                        rst     <= '1';
+                        rst_RPS <= '1';
+                        rst_VD  <= '0';
                         CAP     <= '0';
                         EN_1K   <= '0';                    
                         EN_1M   <= '0';
@@ -81,7 +83,7 @@ begin
                             
                     when E2 =>
                         if T_valid = '1' then
-                            rst     <= '0';
+                            rst_RPS <= '0';
                             CAP     <= '1';
                             T_ready <= '0';
                             Est     <= E4;
@@ -93,14 +95,14 @@ begin
                     when E3 =>
                         SEL <= '1';                                   
                         if Padding = "00" then
-                            rst     <= '0';
+                            rst_RPS <= '0';
                             T_ready <= '1';
                             Est     <= E8;
                         elsif Padding = "01" OR Padding = "10" then
                             EN_1M   <= '1';
                             Est     <= E18;
                         else
-                            rst     <= '0';
+                            rst_RPS <= '0';
                             CAP     <= '0';
                             EN_1K   <= '0';
                             EN_1M   <= '0';
@@ -120,18 +122,18 @@ begin
                         
                     when E6 =>
                         if x = Register_kernel_size then
-                            rst   <= '1';
-                            x     <= 0;
-                            EN_1K <= '0';
-                            Est   <= E7;
+                            rst_RPS <= '1';
+                            x       <= 0;
+                            EN_1K   <= '0';
+                            Est     <= E7;
                         else 
-                            x     <= x + 1;
-                            Est   <= E6;
+                            x       <= x + 1;
+                            Est     <= E6;
                         end if;
                         
                     when E7 =>
                         y       <= 0;
-                        rst     <= '1';
+                        rst_RPS <= '1';
                         CAP     <= '0';
                         EN_1K   <= '0';                    
                         EN_1M   <= '0';
@@ -145,7 +147,7 @@ begin
                             T_ready <= '0';
                             Est     <= E9;
                         else
-                            rst     <= '0';
+                            rst_RPS <= '0';
                             T_ready <= '1';
                             Est     <= E8;
                         end if; 
@@ -161,13 +163,13 @@ begin
                                  
                     when E11 =>
                         if x = matriz_size + 5 then
-                            rst   <= '1';
-                            EN_1M <= '0';
-                            x     <= 0;
-                            Est   <= E12;
+                            rst_RPS <= '1';
+                            EN_1M   <= '0';
+                            x       <= 0;
+                            Est     <= E12;
                         else
-                            x     <= x + 1;
-                            Est   <= E11;
+                            x       <= x + 1;
+                            Est     <= E11;
                         end if;
                 
                     when E12 =>
@@ -179,7 +181,7 @@ begin
                             y       <= 0;
                             Est     <= E14;
                         else 
-                            rst     <= '0';
+                            rst_RPS <= '0';
                             T_ready <= '1';
                             Est     <= E8;
                         end if;       
@@ -187,17 +189,11 @@ begin
                     when E14 =>
                         y <= 0;
                         if 5 - kernel_size - y = 0 then
-                            y       <= 0;
-                            rst     <= '1';
-                            CAP     <= '0';
-                            EN_1K   <= '0';                    
-                            EN_1M   <= '0';
-                            SEL     <= '0';
-                            T_ready <= '0';
-                            Est     <= E1;
+                            rst_VD <= '1';
+                            Est    <= E36;
                         else
-                            EN_1M   <= '1';
-                            Est     <= E15;
+                            EN_1M  <= '1';
+                            Est    <= E15;
                         end if;
                         
                     when E15 =>
@@ -217,17 +213,11 @@ begin
                         
                     when E17 =>
                         if 5 - kernel_size - y = 0 then
-                            y       <= 0;
-                            rst     <= '1';
-                            CAP     <= '0';
-                            EN_1K   <= '0';                    
-                            EN_1M   <= '0';
-                            SEL     <= '0';
-                            T_ready <= '0';
-                            Est     <= E1;
+                            rst_VD <= '1';
+                            Est    <= E36;
                         else
-                            EN_1M   <= '1';
-                            Est     <= E15;
+                            EN_1M  <= '1';
+                            Est    <= E15;
                         end if;
                         
                     when E18 =>
@@ -256,7 +246,7 @@ begin
                         end if;
                         
                     when E21 =>
-                        rst     <= '0';
+                        rst_RPS <= '0';
                         EN_1M   <= '0';                    
                         T_ready <= '1';
                         Est     <= E22;      
@@ -267,7 +257,7 @@ begin
                             T_ready <= '0';
                             Est     <= E23;
                         else
-                            rst     <= '0';
+                            rst_RPS <= '0';
                             EN_1M   <= '0';                    
                             T_ready <= '1';
                             Est     <= E22;
@@ -284,13 +274,13 @@ begin
                         
                     when E25 =>
                         if x = matriz_size + 5 then
-                            x     <= 0;
-                            rst   <= '1';
-                            EN_1M <= '0';
-                            Est   <= E26;
+                            x       <= 0;
+                            rst_RPS <= '1';
+                            EN_1M   <= '0';
+                            Est     <= E26;
                         else
-                            x   <= x + 1;
-                            Est <= E25;
+                            x       <= x + 1;
+                            Est     <= E25;
                         end if;
                         
                     when E26 =>
@@ -303,7 +293,7 @@ begin
                             y       <= 0;
                             Est     <= E28;
                         else 
-                            rst     <= '0';
+                            rst_RPS <= '0';
                             EN_1M   <= '0';
                             T_ready <= '1';
                             Est     <= E22;
@@ -339,17 +329,11 @@ begin
                         
                     when E32 =>
                         if 5 - kernel_size - y = 0 then
-                            y       <= 0;
-                            rst     <= '1';
-                            CAP     <= '0';
-                            EN_1K   <= '0';                    
-                            EN_1M   <= '0';
-                            SEL     <= '0';
-                            T_ready <= '0';
-                            Est     <= E1;
+                            rst_VD <= '1';
+                            Est    <= E37;
                         else
-                            EN_1M   <= '1';
-                            Est     <= E33;
+                            EN_1M  <= '1';
+                            Est    <= E33;
                         end if;
                         
                     when E33 =>
@@ -369,21 +353,37 @@ begin
                         
                     when E35 =>
                         if 5 - kernel_size - y = 0 then
-                            y       <= 0;
-                            rst     <= '1';
-                            CAP     <= '0';
-                            EN_1K   <= '0';                    
-                            EN_1M   <= '0';
-                            SEL     <= '0';
-                            T_ready <= '0';
-                            Est     <= E1;
+                            rst_VD <= '1';
+                            Est    <= E37;
                         else
-                            EN_1M   <= '1';
-                            Est     <= E33;
+                            EN_1M  <= '1';
+                            Est    <= E33;
                         end if;
-                                                                                                                         
+                        
+                    when E36 =>
+                        y       <= 0;
+                        rst_RPS <= '1';
+                        rst_VD  <= '0';
+                        CAP     <= '0';
+                        EN_1K   <= '0';                    
+                        EN_1M   <= '0';
+                        SEL     <= '0';
+                        T_ready <= '0';
+                        Est     <= E1;  
+                        
+                    when E37 =>
+                        y       <= 0;
+                        rst_RPS <= '1';
+                        rst_VD  <= '0';
+                        CAP     <= '0';
+                        EN_1K   <= '0';
+                        EN_1M   <= '0';
+                        SEL     <= '0';
+                        T_ready <= '0';
+                        Est     <= E1;
+                                                                                  
                     when others =>
-                        rst     <= '1';
+                        rst_RPS <= '1';
                         CAP     <= '0';
                         EN_1K   <= '0';                    
                         EN_1M   <= '0';

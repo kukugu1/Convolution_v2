@@ -2,7 +2,7 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use work.constantes_pkg.all;
 
-entity Registros_Matriz_FFD is
+entity Registros_Matriz_FFD is -- FDRE
     generic(
         ROW_LENGTH : integer := 5;   -- registros por fila (y también número de elementos de Data_in)
         NUM_ROWS   : integer := 5    -- número de filas de la matriz

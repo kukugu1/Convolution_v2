@@ -14,13 +14,13 @@ entity Convolution is
         Bus_valid_Size                        : in std_logic_vector(2 downto 0);
         Padding, kernel, Stride               : in std_logic_vector(1 downto 0);
         T_ready_out, T_valid_out              : out std_logic;
-        data_out : out std_logic_vector((4224)-1 downto 0)        
+        data_out : out std_logic_vector((4224)-1 downto 0)
     );
 end Convolution;
 
 architecture Behavioral of Convolution is
 signal EN_1, EN_1M, EN_1K, EN_2     : std_logic;
-signal rst_RPS, CAP_RPS, SEL        : std_logic;
+signal rst_RPS, rst_VD, CAP_RPS, SEL: std_logic;
 signal rst_RSP, CAP_RSP, WAIT_0     : std_logic;
 signal clk_EN_1M, clk_EN_1K         : std_logic;
 signal Data_out_RPS                 : std_logic_vector(7 downto 0) := x"00";
@@ -54,7 +54,8 @@ begin
         Bus_valid_Size => Bus_valid_Size,
         kernel         => kernel,
         Padding        => Padding,
-        rst            => rst_RPS,
+        rst_RPS        => rst_RPS,
+        rst_VD         => rst_VD,
         CAP            => CAP_RPS,
         SEL            => SEL,
         T_ready        => T_ready_out,        

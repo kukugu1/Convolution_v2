@@ -14,6 +14,7 @@ architecture behavior of tb_Test_Valid_Data is
     signal clk            : std_logic := '0';
     signal selector       : std_logic := '0';
     signal T_valid_in     : std_logic := '0';
+    signal rst            : std_logic := '0';
     signal Bus_valid_Size : std_logic_vector(2 downto 0) := (others => '0');
     signal Padding        : std_logic_vector(1 downto 0) := (others => '0');
     signal kernel         : std_logic_vector(1 downto 0) := (others => '0');
@@ -38,6 +39,7 @@ begin
         clk                    => clk,
         selector               => selector,
         T_valid_in             => T_valid_in,
+        rst                    => rst,
         Bus_valid_Size         => Bus_valid_Size,
         Padding                => Padding,
         kernel                 => kernel,
@@ -69,8 +71,8 @@ begin
         
         Bus_valid_Size <= "100"; --128x128
         Padding <= "00"; -- Padding de cero
-        kernel <= "00"; -- kernel de 5x5
-        Stride <= "10"; -- Stride de 2
+        kernel <= "11"; -- kernel de 5x5
+        Stride <= "01"; -- Stride de 2
         
         --Se llena el kernel
         wait for 3*clk_period;
@@ -88,7 +90,7 @@ begin
         selector <= '0';
         
         -- Filas 2 a 130 (comportamiento repetitivo)
-        for i in 2 to 132 loop
+        for i in 2 to 135 loop
             selector <= '0';   
             wait for 140*clk_period;
             T_valid_in <= '1';

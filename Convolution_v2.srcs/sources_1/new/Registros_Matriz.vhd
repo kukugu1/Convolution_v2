@@ -25,7 +25,7 @@ signal Adder_tree : Data_array(0 to (ROW_LENGTH_FFD*NUM_ROWS_FFD)-1);
 
 begin
 
-    RegistrosFFD : entity work.Registros_Matriz_FFD
+    RegistrosFFD : entity work.Registros_Matriz_FFD -- FDRE
     generic map(
         ROW_LENGTH => ROW_LENGTH_FFD,
         NUM_ROWS   => NUM_ROWS_FFD
@@ -42,7 +42,7 @@ begin
         Data_out => Adder_tree
     );
     
-    RegistrosLUTs : entity work.Registros_Matriz_LUTs
+    RegistrosLUTs : entity work.Registros_Matriz_LUTs -- SRLC32E
     generic map(
         Matriz_size => Matriz_size,
         NUM_ROWS    => 4,

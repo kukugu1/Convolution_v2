@@ -8,23 +8,23 @@ entity Test_Valid_Data is
     );
     Port( 
         Data_in  : in std_logic_vector((Data_length*Bits)-1 downto 0); --1024 datos para 128 registros de 8 bits
-        clk, selector, T_valid_in : in std_logic;
-        Bus_valid_Size            : in std_logic_vector(2 downto 0);
-        Padding, kernel, Stride   : in std_logic_vector(1 downto 0);
-        T_ready_out, VALID_OUT    : out std_logic;
-        Salida_Mask_Adder_Tree    : out std_logic_vector(21 downto 0)
+        clk, selector, T_valid_in, rst : in std_logic;
+        Bus_valid_Size                 : in std_logic_vector(2 downto 0);
+        Padding, kernel, Stride        : in std_logic_vector(1 downto 0);
+        T_ready_out, VALID_OUT         : out std_logic;
+        Salida_Mask_Adder_Tree         : out std_logic_vector(21 downto 0)
     );
 end Test_Valid_Data;
 
 architecture Behavioral of Test_Valid_Data is
-signal EN_1, EN_1M, EN_1K           : std_logic;
-signal rst_RPS, CAP_RPS, SEL        : std_logic;
-signal clk_EN_1M, clk_EN_1K         : std_logic;
-signal Data_out_RPS                 : std_logic_vector(7 downto 0) := x"00";
-signal kernel_in, matriz_in         : std_logic_vector(7 downto 0) := x"00";
-signal AdderTree_Enable, SR_Capture : std_logic;
-signal Registros_kernel             : Data_array(0 to 26);
-signal Registros_matriz             : Data_array(0 to 24);
+signal EN_1, EN_1M, EN_1K            : std_logic;
+signal rst_RPS, rst_VD, CAP_RPS, SEL : std_logic;
+signal clk_EN_1M, clk_EN_1K          : std_logic;
+signal Data_out_RPS                  : std_logic_vector(7 downto 0) := x"00";
+signal kernel_in, matriz_in          : std_logic_vector(7 downto 0) := x"00";
+signal AdderTree_Enable, SR_Capture  : std_logic;
+signal Registros_kernel              : Data_array(0 to 26);
+signal Registros_matriz              : Data_array(0 to 24);
 signal Registros_Kernel_Mask, Registros_Matriz_Mask : Data_array(0 to 26);
 signal Data_out_5x5, Data_out_4x4, Data_out_3x3, Data_out_2x2 : Vector_Array(0 to 0)(21 downto 0);
 
@@ -32,7 +32,7 @@ begin
 
     clk_EN_1M <= clk and EN_1M;
     clk_EN_1K <= clk and EN_1K;
-    EN_1      <= EN_1M OR EN_1K;
+    EN_1      <= EN_1M OR EN_1K; -- Se queda.
     
     CBI : entity work.Control_Bus_in
     generic map(
@@ -47,7 +47,8 @@ begin
         Bus_valid_Size => Bus_valid_Size,
         kernel         => kernel,
         Padding        => Padding,
-        rst            => rst_RPS,
+        rst_RPS        => rst_RPS,
+        rst_VD         => rst_VD,
         CAP            => CAP_RPS,
         EN_1K          => EN_1K,
         EN_1M          => EN_1M,
@@ -82,7 +83,7 @@ begin
         salida_0 => kernel_in
     );
 
-    Kernel_Registers : entity work.Registros_kernel
+    Kernel_Registers : entity work.Registros_kernel -- FDRE
     generic map(
         Data_length => 8,
         NUM_REGS    => 27
@@ -95,7 +96,7 @@ begin
         Data_out => Registros_kernel
     );
     
-    Matrix_Registers : entity work.Registros_Matriz
+    Matrix_Registers : entity work.Registros_Matriz -- FDRE y SRLC32E
     generic map(
         Data_length    => 8,
         Matriz_size    => 135,

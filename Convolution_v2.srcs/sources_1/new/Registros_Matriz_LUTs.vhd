@@ -2,7 +2,7 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use work.constantes_pkg.all;
 
-entity Registros_Matriz_LUTs is
+entity Registros_Matriz_LUTs is -- SRLC32E
     generic(
         Matriz_size : natural := 135;
         NUM_ROWS    : integer := 4;   -- número de filas de la matriz
