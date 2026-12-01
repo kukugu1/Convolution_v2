@@ -281,8 +281,27 @@ begin
                         end if;
                         
                     when E19 =>
-                        if x = 129 + padding_Size then
+                        if x = 129 + padding_size then
+                            SR_Capture <= '0';
+                            x          <= 0;
+                            c          <= 0;
+                            y          <= 0;
+                            Est        <= ini;
+                        else
+                            x          <= x + 1;
+                            Est        <= E19;
+                        end if;
                         
+                    when E20 =>
+                        if c = 129 - padding_size then
+                            SR_Capture <= '0';
+                            x          <= 0;
+                            c          <= 0;
+                            y          <= 0;
+                            Est        <= ini;
+                        else
+                            x          <= 0;
+                            Est        <= E20;
                         end if;
                         
 --                  ************ Stride 3 ************
