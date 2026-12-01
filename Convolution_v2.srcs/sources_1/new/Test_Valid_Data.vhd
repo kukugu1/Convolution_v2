@@ -91,7 +91,7 @@ begin
     port map(
         clk      => clk_EN_1K,    
         rst      => '0',
-        enable   => '1',
+        enable   => '1', -- No se usó EN_1K como señal enable porque presenta errores para diferentes valores de Stride.
         Data_in  => kernel_in,
         Data_out => Registros_kernel
     );
