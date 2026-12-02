@@ -312,115 +312,109 @@ begin
                         
 --                  ************ Stride 3 ************
                     
---                    when E19 =>
---                        if x = 134 * 4 + 4 + 5 - padding_size then
---                            x   <= 0;
---                            Est <= E20;
---                        else
---                            x   <= x + 1;
---                            Est <= E19;
---                        end if;
+                    when E21 =>
+                        if x = 134 * 4 + 4 - padding_size then
+                            x   <= 0;
+                            Est <= E22;
+                        else
+                            x   <= x + 1;
+                            Est <= E21;
+                        end if;
                         
---                    when E20 =>
---                        SR_Capture <= '1';
---                        x          <= x + 1;
---                        c          <= c + 1;
---                        Est        <= E21;
+                    when E22 =>
+                        SR_Capture <= '1';
+                        x          <= x + 1;
+                        c          <= c + 1;
+                        Est        <= E23;
                     
---                    when E21 =>
---                        SR_Capture <= '0';
---                        c          <= c + 1;
---                        Est        <= E22;
+                    when E23 =>
+                        SR_Capture <= '0';
+                        c          <= c + 1;
+                        Est        <= E24;
                         
---                    when E22 =>
---                        c   <= c + 1;
---                        Est <= E23;
+                    when E24 =>
+                        c   <= c + 1;
+                        Est <= E25;
                         
---                    when E23 =>
---                        if x = (signal_mixer-kernel_size)/3 then
---                            x          <= 0;
---                            c          <= c + 1;
---                            Est        <= E24;
---                        else
---                            SR_Capture <= '1';
---                            x          <= x + 1;
---                            c          <= c + 1;
---                            Est        <= E21;
---                        end if;
+                    when E25 =>
+                        if x = ((signal_mixer-kernel_size)/3) + 1 then
+                            x          <= 0;
+                            c          <= c + 1;
+                            Est        <= E26;
+                        else
+                            SR_Capture <= '1';
+                            x          <= x + 1;
+                            c          <= c + 1;
+                            Est        <= E23;
+                        end if;
                         
---                    when E24 =>
---                        if c = 135 - 1 then
---                            x          <= x + 1;
---                            Est        <= E25;
---                        else
---                            x          <= 0;
---                            c          <= c + 1;
---                            Est        <= E24;
---                        end if;
+                    when E26 =>
+                        if c = 134 - 1 then
+                            x          <= x + 1;
+                            Est        <= E27;
+                        else
+                            x          <= 0;
+                            c          <= c + 1;
+                            Est        <= E26;
+                        end if;
                         
---                    when E25 =>
---                        if x = 270 then
---                            x          <= 0;
---                            c          <= 0;
---                            y          <= y + 1;
---                            Est        <= E26;
---                        else
---                            x          <= x + 1;
---                            Est        <= E25;
---                        end if;
+                    when E27 =>
+                        if x = 268 then
+                            x          <= 0;
+                            c          <= 0;
+                            y          <= y + 1;
+                            Est        <= E28;
+                        else
+                            x          <= x + 1;
+                            Est        <= E27;
+                        end if;
                         
---                    when E26 =>
---                        if y = (signal_mixer-kernel_size)/3 then
---                            SR_Capture <= '1';
---                            x          <= x + 1;
---                            c          <= c + 1;
---                            Est        <= E27;
---                        else
---                            SR_Capture <= '1';
---                            x          <= x + 1;
---                            c          <= c + 1;
---                            Est        <= E21;
---                        end if;
+                    when E28 =>
+                        if y = ((signal_mixer-kernel_size)/3) then
+                            SR_Capture <= '1';
+                            x          <= x + 1;
+                            c          <= c + 1;
+                            Est        <= E29;
+                        else
+                            SR_Capture <= '1';
+                            x          <= x + 1;
+                            c          <= c + 1;
+                            Est        <= E23;
+                        end if;
                         
---                    when E27 =>
---                            SR_Capture <= '0';
---                            c          <= c + 1;
---                            Est        <= E28;
+                    when E29 =>
+                            SR_Capture <= '0';
+                            c          <= c + 1;
+                            Est        <= E30;
                             
---                    when E28 =>
---                        c   <= c + 1;
---                        Est <= E29;
+                    when E30 =>
+                        c   <= c + 1;
+                        Est <= E31;
                     
---                    when E29 =>
---                        if x = (signal_mixer-kernel_size)/3 then
---                            c          <= c + 1;
---                            Est        <= E30;
---                        else
---                            SR_Capture <= '1';
---                            x          <= x + 1;
---                            c          <= c + 1;
---                            Est        <= E27;
---                        end if;
+                    when E31 =>
+                        if x = ((signal_mixer-kernel_size)/3)+1 then
+                            SR_Capture <= '0';
+                            x          <= 0;
+                            c          <= 0;
+                            y          <= 0;
+                            Est        <= E32;
+                        else
+                            SR_Capture <= '1';
+                            x          <= x + 1;
+                            c          <= c + 1;
+                            Est        <= E29;
+                        end if;
                         
---                    when E30 =>
---                        if c = 129 - 1 then
---                            SR_Capture <= '0';
---                            x          <= 0;
---                            c          <= 0;
---                            y          <= 0;
---                            Est        <= ini;
---                        else
---                            c          <= c + 1;
---                            Est        <= E30;
---                        end if;
-
+                    when E32 =>
+                            SR_Capture <= '0';
+                            Est        <= E32;
+                            
                     when others =>
                         SR_Capture <= '0';
-                        
                 end case;
             end if;
         end if;
-    end process;      
+    end process;
     
     AdderTree_Enable <= sr(DELAY_AdderTree_Enable-1);
     VALID_OUT <= sr(DELAY_VALID_OUT-1);
