@@ -23,7 +23,7 @@ architecture Behavioral of Control_Bus_in is
     type estados is(ini,E1,E2,E3,E4,E5,E6,E7,E8,E9,
                     E10,E11,E12,E13,E14,E15,E16,E17,E18,E19,
                     E20,E21,E22,E23,E24,E25,E26,E27,E28,E29,
-                    E30,E31,E32,E33,E34,E35,E36,E37);
+                    E30,E31,E32,E33,E34,E35);
                     
     signal Est  : estados;
     signal x, y : integer range 0 to 132;
@@ -188,8 +188,15 @@ begin
                     when E14 =>
                         y <= 0;
                         if 5 - kernel_size - y = 0 then
-                            rst_VD <= '1';
-                            Est    <= E36;
+                            y       <= 0;
+                            rst_RPS <= '1';
+                            rst_VD  <= '1';
+                            CAP     <= '0';
+                            EN_1K   <= '0';
+                            EN_1M   <= '0';
+                            SEL     <= '0';
+                            CW_A    <= '0';
+                            Est     <= E1;
                         else
                             EN_1M  <= '1';
                             Est    <= E15;
@@ -212,8 +219,15 @@ begin
                         
                     when E17 =>
                         if 5 - kernel_size - y = 0 then
-                            rst_VD <= '1';
-                            Est    <= E36;
+                            y       <= 0;
+                            rst_RPS <= '1';
+                            rst_VD  <= '1';
+                            CAP     <= '0';
+                            EN_1K   <= '0';
+                            EN_1M   <= '0';
+                            SEL     <= '0';
+                            CW_A    <= '0';
+                            Est     <= E1;
                         else
                             EN_1M  <= '1';
                             Est    <= E15;
@@ -328,8 +342,15 @@ begin
                         
                     when E32 =>
                         if 5 - kernel_size - y = 0 then
-                            rst_VD <= '1';
-                            Est    <= E37;
+                            y       <= 0;
+                            rst_RPS <= '1';
+                            rst_VD  <= '1';
+                            CAP     <= '0';
+                            EN_1K   <= '0';
+                            EN_1M   <= '0';
+                            SEL     <= '0';
+                            CW_A    <= '0';
+                            Est     <= E1;
                         else
                             EN_1M  <= '1';
                             Est    <= E33;
@@ -352,37 +373,23 @@ begin
                         
                     when E35 =>
                         if 5 - kernel_size - y = 0 then
-                            rst_VD <= '1';
-                            Est    <= E37;
+                            y       <= 0;
+                            rst_RPS <= '1';
+                            rst_VD  <= '1';
+                            CAP     <= '0';
+                            EN_1K   <= '0';
+                            EN_1M   <= '0';
+                            SEL     <= '0';
+                            CW_A    <= '0';
+                            Est     <= E1;
                         else
                             EN_1M  <= '1';
                             Est    <= E33;
                         end if;
-                        
-                    when E36 =>
-                        y       <= 0;
-                        rst_RPS <= '1';
-                        rst_VD  <= '0';
-                        CAP     <= '0';
-                        EN_1K   <= '0';                    
-                        EN_1M   <= '0';
-                        SEL     <= '0';
-                        CW_A    <= '0';
-                        Est     <= E1;  
-                        
-                    when E37 =>
-                        y       <= 0;
-                        rst_RPS <= '1';
-                        rst_VD  <= '0';
-                        CAP     <= '0';
-                        EN_1K   <= '0';
-                        EN_1M   <= '0';
-                        SEL     <= '0';
-                        CW_A    <= '0';
-                        Est     <= E1;
                                                                                   
                     when others =>
                         rst_RPS <= '1';
+                        rst_VD  <= '1';
                         CAP     <= '0';
                         EN_1K   <= '0';
                         EN_1M   <= '0';

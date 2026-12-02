@@ -1,0 +1,1 @@
+create_clock -name clk -period 7.69 -waveform {0.000 4.000} [get_ports clk]
