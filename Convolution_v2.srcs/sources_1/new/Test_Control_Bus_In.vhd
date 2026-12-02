@@ -8,22 +8,22 @@ entity Test_Control_Bus_In is
     );
     Port( 
         Data_in  : in std_logic_vector((Data_length*Bits)-1 downto 0); --1024 datos para 128 registros de 8 bits
-        clk, selector, T_valid_in   : in std_logic;
+        clk, selector, AW_A         : in std_logic;
         Bus_valid_Size              : in std_logic_vector(2 downto 0);
         kernel, Padding             : in std_logic_vector(1 downto 0);
         rst_RPS_0, CAP_RPS_0, SEL_0 : out std_logic;
-        T_ready_out                 : out std_logic;
+        CW_A                        : out std_logic;
         Data_out_k                  : out Data_array(0 to 26);
         Data_out_m                  : out Data_array(0 to 24)
     );
 end Test_Control_Bus_In;
 
 architecture Behavioral of Test_Control_Bus_In is
-signal EN_1, EN_1M, EN_1K    : std_logic;
-signal rst_RPS, CAP_RPS, SEL : std_logic;
-signal clk_EN_1M, clk_EN_1K  : std_logic;
-signal Data_out_RPS          : std_logic_vector(7 downto 0) := x"00";
-signal kernel_in, matriz_in  : std_logic_vector(7 downto 0) := x"00";
+signal EN_1, EN_1M, EN_1K, rst_VD : std_logic;
+signal rst_RPS, CAP_RPS, SEL      : std_logic;
+signal clk_EN_1M, clk_EN_1K       : std_logic;
+signal Data_out_RPS               : std_logic_vector(7 downto 0) := x"00";
+signal kernel_in, matriz_in       : std_logic_vector(7 downto 0) := x"00";
 
 begin
     rst_RPS_0 <= rst_RPS;
@@ -41,16 +41,18 @@ begin
     port map(
         clk            => clk,
         selector       => selector,
-        T_valid        => T_valid_in,
+        AW_A           => AW_A,
+        Not_WAIT       => '1',
         Bus_valid_Size => Bus_valid_Size,
         kernel         => kernel,
         Padding        => Padding,
-        rst            => rst_RPS,
+        rst_RPS        => rst_RPS,
+        rst_VD         => rst_VD,
         CAP            => CAP_RPS,
         EN_1K          => EN_1K,
         EN_1M          => EN_1M,
         SEL            => SEL,
-        T_ready        => T_ready_out
+        CW_A           => CW_A
     );
     
     Parallel_Serial_Register : entity work.Registro_paralelo_serie

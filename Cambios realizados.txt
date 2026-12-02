@@ -1,2 +1,3 @@
-- Se modificó el Adder_Tree para que solo el paso de registros sea dependiente de la señal AdderTree_Enable.
-- Se modificó el Valid_Data para que funcione a Stride de dos.
+Estos cambios también incluyen los hechos en alo, alo2 y alo3.
+- Se modificaron los nombres de la mayor jerarquía para adaptarse a la nueva nomenclatura. 
+- Se incluyó una señal de control extra para el Control_Bus_in a Valid_Data para reiniciar el comportamiento de la máquina de estados una vez haya validado todos los valores correctos. Para ello, la máquina Control_Bus_in manda una señal de reset a Valid_Data dentro de la cual se reinicia con un comportamiento asíncrono.

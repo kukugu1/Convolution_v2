@@ -8,13 +8,13 @@ entity Control_Bus_in is
         matriz_size          : integer := 128
     );
     port(
-        clk, selector, T_valid : in std_logic;
-        Not_WAIT               : in std_logic;
-        Bus_valid_Size         : in std_logic_vector(2 downto 0);
-        kernel, Padding        : in std_logic_vector(1 downto 0);
-        rst_RPS, rst_VD        : out std_logic; 
-        CAP, SEL, T_ready      : out std_logic;
-        EN_1K, EN_1M           : buffer std_logic
+        clk, selector, AW_A : in std_logic;
+        Not_WAIT            : in std_logic;
+        Bus_valid_Size      : in std_logic_vector(2 downto 0);
+        kernel, Padding     : in std_logic_vector(1 downto 0);
+        rst_RPS, rst_VD     : out std_logic;
+        CAP, SEL, CW_A      : out std_logic;
+        EN_1K, EN_1M        : buffer std_logic
     );
 end Control_Bus_in;
 
@@ -69,34 +69,33 @@ begin
                         EN_1K   <= '0';                    
                         EN_1M   <= '0';
                         SEL     <= '0';
-                        T_ready <= '0';
+                        CW_A    <= '0';
                         Est     <= E1;
                                         
                     when E1 =>
                         if selector = '0' then
-                            T_ready <= '1';
-                            Est     <= E2;
+                            CW_A <= '1';
+                            Est  <= E2;
                         else
-                            SEL     <= '1';
-                            Est     <= E3;
+                            SEL  <= '1';
+                            Est  <= E3;
                         end if;   
                             
                     when E2 =>
-                        if T_valid = '1' then
+                        if AW_A = '1' then
                             rst_RPS <= '0';
                             CAP     <= '1';
-                            T_ready <= '0';
+                            CW_A    <= '0';
                             Est     <= E4;
                         else
-                            T_ready <= '1';
+                            CW_A    <= '1';
                             Est     <= E2;
                         end if;   
                             
-                    when E3 =>
-                        SEL <= '1';                                   
+                    when E3 =>                                
                         if Padding = "00" then
                             rst_RPS <= '0';
-                            T_ready <= '1';
+                            CW_A    <= '1';
                             Est     <= E8;
                         elsif Padding = "01" OR Padding = "10" then
                             EN_1M   <= '1';
@@ -107,7 +106,7 @@ begin
                             EN_1K   <= '0';
                             EN_1M   <= '0';
                             SEL     <= '0';
-                            T_ready <= '0';
+                            CW_A    <= '0';
                             Est     <= ini;
                         end if;
                         
@@ -138,17 +137,17 @@ begin
                         EN_1K   <= '0';                    
                         EN_1M   <= '0';
                         SEL     <= '0';
-                        T_ready <= '0';
+                        CW_A    <= '0';
                         Est     <= E1;
                                                          
                     when E8 =>                             
-                        if T_valid = '1' then
+                        if AW_A = '1' then
                             CAP     <= '1';
-                            T_ready <= '0';
+                            CW_A    <= '0';
                             Est     <= E9;
                         else
                             rst_RPS <= '0';
-                            T_ready <= '1';
+                            CW_A    <= '1';
                             Est     <= E8;
                         end if; 
                     
@@ -182,7 +181,7 @@ begin
                             Est     <= E14;
                         else 
                             rst_RPS <= '0';
-                            T_ready <= '1';
+                            CW_A    <= '1';
                             Est     <= E8;
                         end if;       
                         
@@ -248,18 +247,18 @@ begin
                     when E21 =>
                         rst_RPS <= '0';
                         EN_1M   <= '0';                    
-                        T_ready <= '1';
+                        CW_A    <= '1';
                         Est     <= E22;      
                         
                     when E22 =>
-                        if T_valid = '1' then
+                        if AW_A = '1' then
                             CAP     <= '1';
-                            T_ready <= '0';
+                            CW_A    <= '0';
                             Est     <= E23;
                         else
                             rst_RPS <= '0';
                             EN_1M   <= '0';                    
-                            T_ready <= '1';
+                            CW_A    <= '1';
                             Est     <= E22;
                         end if;
                 
@@ -295,7 +294,7 @@ begin
                         else 
                             rst_RPS <= '0';
                             EN_1M   <= '0';
-                            T_ready <= '1';
+                            CW_A    <= '1';
                             Est     <= E22;
                         end if;
                         
@@ -368,7 +367,7 @@ begin
                         EN_1K   <= '0';                    
                         EN_1M   <= '0';
                         SEL     <= '0';
-                        T_ready <= '0';
+                        CW_A    <= '0';
                         Est     <= E1;  
                         
                     when E37 =>
@@ -379,17 +378,18 @@ begin
                         EN_1K   <= '0';
                         EN_1M   <= '0';
                         SEL     <= '0';
-                        T_ready <= '0';
+                        CW_A    <= '0';
                         Est     <= E1;
                                                                                   
                     when others =>
                         rst_RPS <= '1';
                         CAP     <= '0';
-                        EN_1K   <= '0';                    
+                        EN_1K   <= '0';
                         EN_1M   <= '0';
                         SEL     <= '0';
-                        T_ready <= '0';                   
-                end case;            
+                        CW_A    <= '0';
+                               
+                end case;
             end if;
         end if;
     end process;

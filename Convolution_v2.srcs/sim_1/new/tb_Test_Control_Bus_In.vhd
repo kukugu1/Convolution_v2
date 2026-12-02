@@ -15,15 +15,15 @@ architecture behavior of tb_Test_Control_Bus_In is
     signal Data_in        : std_logic_vector((C_Data_length*Bits)-1 downto 0) := (others => '0');
     signal clk            : std_logic := '0';
     signal selector       : std_logic := '0';
-    signal T_valid_in     : std_logic := '0';
+    signal AW_A           : std_logic := '0';
     signal Bus_valid_Size : std_logic_vector(2 downto 0) := (others => '0');
     signal kernel         : std_logic_vector(1 downto 0) := (others => '0');
     signal Padding        : std_logic_vector(1 downto 0) := (others => '0');
 
     -- Señales de salida
-    signal T_ready_out : std_logic;
-    signal Data_out_k  : Data_array(0 to 26);
-    signal Data_out_m  : Data_array(0 to 24);
+    signal CW_A           : std_logic;
+    signal Data_out_k     : Data_array(0 to 26);
+    signal Data_out_m     : Data_array(0 to 24);
 
     -- Definición del periodo de reloj
     constant clk_period : time := 10 ns;
@@ -39,11 +39,11 @@ begin
         clk            => clk,    
         Data_in        => Data_in,
         selector       => selector,
-        T_valid_in     => T_valid_in,
+        AW_A           => AW_A,
         Bus_valid_Size => Bus_valid_Size,
         kernel         => kernel,
         Padding        => Padding,
-        T_ready_out    => T_ready_out,
+        CW_A           => CW_A,
         Data_out_k     => Data_out_k,
         Data_out_m     => Data_out_m
     );
@@ -67,31 +67,31 @@ begin
             Data_in((1023 - (i*8)) downto (1016 - (i*8))) <= std_logic_vector(to_unsigned(i + 1, 8));
         end loop;
         Bus_valid_Size <= "100"; --128x128
-        kernel  <= "10"; -- kernel de 5x5
-        Padding <= "01"; -- Padding de cero
+        kernel  <= "11"; -- kernel de 5x5
+        Padding <= "00"; -- Padding de cero
         
         --Se llena el kernel
         wait for 3*clk_period;
-        T_valid_in <= '1';
+        AW_A     <= '1';
         
         wait for 2*clk_period;
-        T_valid_in <= '0';
+        AW_A     <= '0';
         selector <= '1';
         
         -- 1era fila matriz (comportamiento inicial)
         wait for 34*clk_period;
-        T_valid_in <= '1';
+        AW_A     <= '1';
         wait for 2*clk_period;
-        T_valid_in <= '0';
+        AW_A     <= '0';
         
         -- Filas 2 a 130 (comportamiento repetitivo)
         for i in 2 to 132 loop
             selector <= '0';   
             wait for 140*clk_period;
-            T_valid_in <= '1';
+            AW_A     <= '1';
             
             wait for 2*clk_period;
-            T_valid_in <= '0';
+            AW_A     <= '0';
         end loop;
         
         wait;

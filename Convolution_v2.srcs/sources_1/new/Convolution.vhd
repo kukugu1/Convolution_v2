@@ -8,31 +8,32 @@ entity Convolution is
         Bias_length : integer := 8
     );
     Port( 
+        clk, selector, rst      : in std_logic;
+        AW_A, AR_B              : in std_logic;
+        Bus_valid_Size          : in std_logic_vector(2 downto 0);
+        Padding, kernel, Stride : in std_logic_vector(1 downto 0);
+        CW_A, CR_B              : out std_logic;
         Data_in  : in std_logic_vector((Data_length*Bits)-1 downto 0); --1024 datos para 128 registros de 8 bits
-        Bias     : in std_logic_vector(Bias_length-1 downto 0);          
-        clk, selector, T_valid_in, T_ready_in : in std_logic;
-        Bus_valid_Size                        : in std_logic_vector(2 downto 0);
-        Padding, kernel, Stride               : in std_logic_vector(1 downto 0);
-        T_ready_out, T_valid_out              : out std_logic;
+        Bias     : in std_logic_vector(Bias_length-1 downto 0);
         data_out : out std_logic_vector((4224)-1 downto 0)
     );
 end Convolution;
 
 architecture Behavioral of Convolution is
-signal EN_1, EN_1M, EN_1K, EN_2     : std_logic;
-signal rst_RPS, rst_VD, CAP_RPS, SEL: std_logic;
-signal rst_RSP, CAP_RSP, WAIT_0     : std_logic;
-signal clk_EN_1M, clk_EN_1K         : std_logic;
-signal Data_out_RPS                 : std_logic_vector(7 downto 0) := x"00";
-signal Data_in_RSP                  : std_logic_vector(31 downto 0);
-signal Salida_Mask_Adder_Tree       : std_logic_vector(21 downto 0);
-signal kernel_in, matriz_in         : std_logic_vector(7 downto 0) := x"00";
-signal AdderTree_Enable, SR_Capture, VALID_OUT : std_logic;
-signal Registros_kernel             : Data_array(0 to 26);
-signal Registros_matriz             : Data_array(0 to 24);
-signal Registros_Kernel_Mask, Registros_Matriz_Mask : Data_array(0 to 26);
+signal EN_1, EN_1M, EN_1K, EN_2      : std_logic;
+signal rst_RPS, rst_VD, CAP_RPS, SEL : std_logic;
+signal rst_RSP, CAP_RSP, WAIT_0      : std_logic;
+signal clk_EN_1M, clk_EN_1K          : std_logic;
+signal Data_out_RPS                  : std_logic_vector(7 downto 0) := x"00";
+signal Data_in_RSP                   : std_logic_vector(31 downto 0);
+signal Salida_Mask_Adder_Tree        : std_logic_vector(21 downto 0);
+signal kernel_in, matriz_in          : std_logic_vector(7 downto 0) := x"00";
+signal Registros_kernel              : Data_array(0 to 26);
+signal Registros_matriz              : Data_array(0 to 24);
+signal Not_WAIT, clk_WAIT            : std_logic;
+signal AdderTree_Enable, SR_Capture, VALID_OUT                : std_logic;
+signal Registros_Kernel_Mask, Registros_Matriz_Mask           : Data_array(0 to 26);
 signal Data_out_5x5, Data_out_4x4, Data_out_3x3, Data_out_2x2 : Vector_Array(0 to 0)(21 downto 0);
-signal Not_WAIT, clk_WAIT           : std_logic;
 
 begin
 
@@ -49,7 +50,7 @@ begin
     port map(
         clk            => clk,
         selector       => selector,
-        T_valid        => T_valid_in,
+        AW_A           => AW_A,
         Not_WAIT       => Not_WAIT,
         Bus_valid_Size => Bus_valid_Size,
         kernel         => kernel,
@@ -58,7 +59,7 @@ begin
         rst_VD         => rst_VD,
         CAP            => CAP_RPS,
         SEL            => SEL,
-        T_ready        => T_ready_out,        
+        CW_A           => CW_A,
         EN_1K          => EN_1K,
         EN_1M          => EN_1M
     );
@@ -126,6 +127,7 @@ begin
     )
     port map(
         clk              => clk,
+        rst              => rst_VD,
         enable           => EN_1M,
         Bus_valid_Size   => Bus_valid_Size,
         kernel           => kernel,
@@ -201,7 +203,7 @@ begin
     port map(
         clk            => clk,
         VALID_OUT      => VALID_OUT,
-        T_ready        => T_ready_in,
+        AR_B           => AR_B,
         Bus_valid_Size => Bus_valid_Size,
         Padding        => Padding,
         kernel         => kernel,
@@ -209,22 +211,22 @@ begin
         rst            => rst_RSP,
         CAP            => CAP_RSP,
         EN_2           => EN_2,
-        T_valid        => T_valid_out,
+        CR_B           => CR_B,
         WAIT_0         => WAIT_0
     );
 
    Serial_Parallel_Register : entity work.Registro_serie_paralelo
     generic map(
-        DATA_WIDTH => 32,
+        DATA_WIDTH  => 32,
         TOTAL_WIDTH => 32*132
     )
     port map(
-        clk => clk,
-        rst => rst_RSP,
-        enable => EN_2,
-        load => CAP_RSP,
-        data_in => Data_in_RSP,
+        clk      => clk,
+        rst      => rst_RSP,
+        enable   => EN_2,
+        load     => CAP_RSP,
+        data_in  => Data_in_RSP,
         data_out => data_out
     );
-
+    
 end Behavioral;

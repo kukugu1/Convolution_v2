@@ -11,13 +11,13 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="176,350.000 ns"></ZoomStartTime>
-      <ZoomEndTime time="185,655.001 ns"></ZoomEndTime>
-      <Cursor1Time time="180,815.000 ns"></Cursor1Time>
+      <ZoomStartTime time="0.000000 us"></ZoomStartTime>
+      <ZoomEndTime time="200.000001 us"></ZoomEndTime>
+      <Cursor1Time time="19.334390 us"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="221"></NameColumnWidth>
-      <ValueColumnWidth column_width="76"></ValueColumnWidth>
+      <NameColumnWidth column_width="210"></NameColumnWidth>
+      <ValueColumnWidth column_width="72"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="8" />
    <wvobject fp_name="/tb_Test_Valid_Data/clk" type="logic">
@@ -27,9 +27,16 @@
    <wvobject fp_name="group14" type="group">
       <obj_property name="label">DATA IN</obj_property>
       <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
       <wvobject fp_name="/tb_Test_Valid_Data/Data_in" type="array">
          <obj_property name="ElementShortName">Data_in[1023:0]</obj_property>
          <obj_property name="ObjectShortName">Data_in[1023:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_Test_Valid_Data/AW_A" type="logic">
+         <obj_property name="ElementShortName">AW_A</obj_property>
+         <obj_property name="ObjectShortName">AW_A</obj_property>
          <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
          <obj_property name="UseCustomSignalColor">true</obj_property>
       </wvobject>
@@ -60,12 +67,6 @@
          <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
          <obj_property name="UseCustomSignalColor">true</obj_property>
          <obj_property name="Radix">BINARYRADIX</obj_property>
-      </wvobject>
-      <wvobject fp_name="/tb_Test_Valid_Data/T_valid_in" type="logic">
-         <obj_property name="ElementShortName">T_valid_in</obj_property>
-         <obj_property name="ObjectShortName">T_valid_in</obj_property>
-         <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
-         <obj_property name="UseCustomSignalColor">true</obj_property>
       </wvobject>
       <wvobject fp_name="/tb_Test_Valid_Data/selector" type="logic">
          <obj_property name="ElementShortName">selector</obj_property>
@@ -108,11 +109,23 @@
          <obj_property name="CustomSignalColor">#00FFFF</obj_property>
          <obj_property name="UseCustomSignalColor">true</obj_property>
       </wvobject>
+      <wvobject fp_name="/tb_Test_Valid_Data/uut/CBI/CW_A" type="logic">
+         <obj_property name="ElementShortName">CW_A</obj_property>
+         <obj_property name="ObjectShortName">CW_A</obj_property>
+         <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
    </wvobject>
    <wvobject fp_name="group29" type="group">
       <obj_property name="label">VALID DATA</obj_property>
       <obj_property name="DisplayName">label</obj_property>
       <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/tb_Test_Valid_Data/uut/CBI/rst_VD" type="logic">
+         <obj_property name="ElementShortName">rst_VD</obj_property>
+         <obj_property name="ObjectShortName">rst_VD</obj_property>
+         <obj_property name="CustomSignalColor">#FF0000</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
       <wvobject fp_name="/tb_Test_Valid_Data/uut/clk_EN_1M" type="logic">
          <obj_property name="ElementShortName">clk_EN_1M</obj_property>
          <obj_property name="ObjectShortName">clk_EN_1M</obj_property>
@@ -288,12 +301,6 @@
    <wvobject fp_name="group115" type="group">
       <obj_property name="label">DATA OUT</obj_property>
       <obj_property name="DisplayName">label</obj_property>
-      <wvobject fp_name="/tb_Test_Valid_Data/T_ready_out" type="logic">
-         <obj_property name="ElementShortName">T_ready_out</obj_property>
-         <obj_property name="ObjectShortName">T_ready_out</obj_property>
-         <obj_property name="CustomSignalColor">#E0FFFF</obj_property>
-         <obj_property name="UseCustomSignalColor">true</obj_property>
-      </wvobject>
       <wvobject fp_name="/tb_Test_Valid_Data/Salida_Mask_Adder_Tree" type="array">
          <obj_property name="ElementShortName">Salida_Mask_Adder_Tree[21:0]</obj_property>
          <obj_property name="ObjectShortName">Salida_Mask_Adder_Tree[21:0]</obj_property>

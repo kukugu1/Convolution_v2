@@ -8,11 +8,11 @@ entity Test_Valid_Data is
     );
     Port( 
         Data_in  : in std_logic_vector((Data_length*Bits)-1 downto 0); --1024 datos para 128 registros de 8 bits
-        clk, selector, T_valid_in, rst : in std_logic;
-        Bus_valid_Size                 : in std_logic_vector(2 downto 0);
-        Padding, kernel, Stride        : in std_logic_vector(1 downto 0);
-        T_ready_out, VALID_OUT         : out std_logic;
-        Salida_Mask_Adder_Tree         : out std_logic_vector(21 downto 0)
+        clk, selector, AW_A, rst : in std_logic;
+        Bus_valid_Size           : in std_logic_vector(2 downto 0);
+        Padding, kernel, Stride  : in std_logic_vector(1 downto 0);
+        CW_A, VALID_OUT          : out std_logic;
+        Salida_Mask_Adder_Tree   : out std_logic_vector(21 downto 0)
     );
 end Test_Valid_Data;
 
@@ -42,7 +42,7 @@ begin
     port map(
         clk            => clk,
         selector       => selector,
-        T_valid        => T_valid_in,
+        AW_A           => AW_A,
         Not_WAIT       => '1',
         Bus_valid_Size => Bus_valid_Size,
         kernel         => kernel,
@@ -53,7 +53,7 @@ begin
         EN_1K          => EN_1K,
         EN_1M          => EN_1M,
         SEL            => SEL,
-        T_ready        => T_ready_out
+        CW_A           => CW_A
     );
     
     Parallel_Serial_Register : entity work.Registro_paralelo_serie
@@ -119,6 +119,7 @@ begin
     )
     port map(
         clk              => clk,
+        rst              => rst_VD,
         enable           => EN_1M,
         Bus_valid_Size   => Bus_valid_Size,
         kernel           => kernel,

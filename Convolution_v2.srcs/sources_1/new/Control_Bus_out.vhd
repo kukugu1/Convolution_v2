@@ -4,10 +4,10 @@ use IEEE.NUMERIC_STD.ALL;
 
 entity Control_Bus_out is
     Port ( 
-        clk, VALID_OUT, T_ready : in std_logic;
+        clk, VALID_OUT, AR_B    : in std_logic;
         Padding, kernel, Stride : in std_logic_vector(1 downto 0);
         Bus_valid_Size          : in std_logic_vector(2 downto 0);
-        RST, CAP, EN_2, T_valid : out std_logic;
+        RST, CAP, EN_2, CR_B    : out std_logic;
         WAIT_0                  : buffer std_logic
     );
 end Control_Bus_out;
@@ -59,17 +59,17 @@ begin
             case Est is
                 when ini =>
                     if VALID_OUT = '1' then
-                        RST     <= '0';
-                        CAP     <= '1';
-                        x       <= 0;
-                        Est     <= E1;
+                        RST    <= '0';
+                        CAP    <= '1';
+                        x      <= 0;
+                        Est    <= E1;
                     else
-                        RST     <= '1';
-                        CAP     <= '0';
-                        EN_2    <= '0';
-                        T_valid <= '0';
-                        WAIT_0  <= '0';
-                        Est     <= ini;
+                        RST    <= '1';
+                        CAP    <= '0';
+                        EN_2   <= '0';
+                        CR_B   <= '0';
+                        WAIT_0 <= '0';
+                        Est    <= ini;
                     end if;        
                             
                 when E1 =>
@@ -93,28 +93,28 @@ begin
                     end if;
                     
                 when E4 =>
-                    T_valid <= '1';
-                    Est     <= E5;
+                    CR_B <= '1';
+                    Est  <= E5;
                                         
                 when E5 =>
-                    if T_ready = '1' then
-                        RST     <= '1';
-                        CAP     <= '0';
-                        EN_2    <= '0';
-                        T_valid <= '0';
-                        WAIT_0  <= '0';
-                        Est     <= ini;
+                    if AR_B = '1' then
+                        RST    <= '1';
+                        CAP    <= '0';
+                        EN_2   <= '0';
+                        CR_B   <= '0';
+                        WAIT_0 <= '0';
+                        Est    <= ini;
                     else
-                        T_valid <= '1';
-                        Est     <= E5;
+                        CR_B   <= '1';
+                        Est    <= E5;
                     end if;
                                     
                 when others => 
-                    RST     <= '1';
-                    CAP     <= '0';
-                    EN_2    <= '0';
-                    T_valid <= '0';
-                    WAIT_0  <= '0';
+                    RST    <= '1';
+                    CAP    <= '0';
+                    EN_2   <= '0';
+                    CR_B   <= '0';
+                    WAIT_0 <= '0';
                     
             end case;
         end if;

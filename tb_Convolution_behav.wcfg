@@ -11,13 +11,13 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="7,370.245 ns"></ZoomStartTime>
-      <ZoomEndTime time="7,572.208 ns"></ZoomEndTime>
-      <Cursor1Time time="7,436.170 ns"></Cursor1Time>
+      <ZoomStartTime time="0.000000 us"></ZoomStartTime>
+      <ZoomEndTime time="55.400001 us"></ZoomEndTime>
+      <Cursor1Time time="7.824861 us"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="236"></NameColumnWidth>
-      <ValueColumnWidth column_width="207"></ValueColumnWidth>
+      <ValueColumnWidth column_width="192"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="10" />
    <wvobject fp_name="/tb_Convolution/clk" type="logic">
@@ -40,15 +40,15 @@
          <obj_property name="UseCustomSignalColor">true</obj_property>
          <obj_property name="Radix">HEXRADIX</obj_property>
       </wvobject>
-      <wvobject fp_name="/tb_Convolution/T_valid_in" type="logic">
-         <obj_property name="ElementShortName">T_valid_in</obj_property>
-         <obj_property name="ObjectShortName">T_valid_in</obj_property>
+      <wvobject fp_name="/tb_Convolution/AW_A" type="logic">
+         <obj_property name="ElementShortName">AW_A</obj_property>
+         <obj_property name="ObjectShortName">AW_A</obj_property>
          <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
          <obj_property name="UseCustomSignalColor">true</obj_property>
       </wvobject>
-      <wvobject fp_name="/tb_Convolution/T_ready_in" type="logic">
-         <obj_property name="ElementShortName">T_ready_in</obj_property>
-         <obj_property name="ObjectShortName">T_ready_in</obj_property>
+      <wvobject fp_name="/tb_Convolution/AR_B" type="logic">
+         <obj_property name="ElementShortName">AR_B</obj_property>
+         <obj_property name="ObjectShortName">AR_B</obj_property>
          <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
          <obj_property name="UseCustomSignalColor">true</obj_property>
       </wvobject>
@@ -155,9 +155,9 @@
          <obj_property name="CustomSignalColor">#00FFFF</obj_property>
          <obj_property name="UseCustomSignalColor">true</obj_property>
       </wvobject>
-      <wvobject fp_name="/tb_Convolution/T_ready_out" type="logic">
-         <obj_property name="ElementShortName">T_ready_out</obj_property>
-         <obj_property name="ObjectShortName">T_ready_out</obj_property>
+      <wvobject fp_name="/tb_Convolution/CW_A" type="logic">
+         <obj_property name="ElementShortName">CW_A</obj_property>
+         <obj_property name="ObjectShortName">CW_A</obj_property>
          <obj_property name="CustomSignalColor">#00FFFF</obj_property>
          <obj_property name="UseCustomSignalColor">true</obj_property>
       </wvobject>
@@ -166,6 +166,12 @@
       <obj_property name="label">VALID DATA</obj_property>
       <obj_property name="DisplayName">label</obj_property>
       <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/tb_Convolution/uut/CBI/rst_VD" type="logic">
+         <obj_property name="ElementShortName">rst_VD</obj_property>
+         <obj_property name="ObjectShortName">rst_VD</obj_property>
+         <obj_property name="CustomSignalColor">#FF0000</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
       <wvobject fp_name="/tb_Convolution/uut/VD/clk" type="logic">
          <obj_property name="ElementShortName">clk</obj_property>
          <obj_property name="ObjectShortName">clk</obj_property>
@@ -380,9 +386,9 @@
          <obj_property name="CustomSignalColor">#00FF7F</obj_property>
          <obj_property name="UseCustomSignalColor">true</obj_property>
       </wvobject>
-      <wvobject fp_name="/tb_Convolution/T_valid_out" type="logic">
-         <obj_property name="ElementShortName">T_valid_out</obj_property>
-         <obj_property name="ObjectShortName">T_valid_out</obj_property>
+      <wvobject fp_name="/tb_Convolution/CR_B" type="logic">
+         <obj_property name="ElementShortName">CR_B</obj_property>
+         <obj_property name="ObjectShortName">CR_B</obj_property>
          <obj_property name="CustomSignalColor">#00FF7F</obj_property>
          <obj_property name="UseCustomSignalColor">true</obj_property>
       </wvobject>

@@ -8,7 +8,7 @@ entity Valid_Data is
         DELAY_VALID_OUT        : integer := 8
     );
     Port (
-        clk, enable                 : in std_logic;
+        clk, rst, enable            : in std_logic;
         Bus_valid_Size              : in std_logic_vector(2 downto 0);
         kernel, Stride, Padding     : in std_logic_vector(1 downto 0);
         SR_Capture                  : buffer std_logic;
@@ -71,9 +71,15 @@ begin
         end if;
     end process;
     
-    process(clk)
+    process(rst, clk)
     begin
-        if rising_edge(clk) then
+        if rst = '1' then
+            SR_Capture <= '0';
+            x          <= 0;
+            c          <= 0;
+            y          <= 0;
+            Est        <= ini;
+        elsif rising_edge(clk) then
             if enable = '1' then
                 case Est is
                     when ini =>
