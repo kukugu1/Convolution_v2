@@ -75,11 +75,11 @@ begin
             Data_in((1023 - (i*8)) downto (1016 - (i*8))) <= std_logic_vector(to_unsigned(i + 1, 8));
         end loop;
         
-        Bias           <= x"01"; -- 0000 0001
+        Bias           <= x"00"; -- 0000 0001
         Bus_valid_Size <= "100"; --128x128
-        Padding        <= "00"; -- Padding de cero
-        kernel         <= "10"; -- kernel de 5x5
-        Stride         <= "10"; -- Stride de 1
+        Padding        <= "10"; -- Padding de cero
+        kernel         <= "11"; -- kernel de 5x5
+        Stride         <= "01"; -- Stride de 1
         
         --Se llena el kernel
         wait for 3*clk_period;

@@ -169,7 +169,7 @@ begin
                         end if;
                     
                     when E7 =>
-                        if c = 129 - 1 + padding_size then
+                        if c = 129 - 1 - padding_size then
                             SR_Capture <= '0';
                             x          <= 0;
                             c          <= 0;

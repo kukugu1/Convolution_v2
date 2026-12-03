@@ -1,3 +1,4 @@
-Estos cambios también incluyen los hechos en alo, alo2 y alo3.
-- Se modificaron los nombres de la mayor jerarquía para adaptarse a la nueva nomenclatura. 
-- Se incluyó una señal de control extra para el Control_Bus_in a Valid_Data para reiniciar el comportamiento de la máquina de estados una vez haya validado todos los valores correctos. Para ello, la máquina Control_Bus_in manda una señal de reset a Valid_Data dentro de la cual se reinicia con un comportamiento asíncrono.
+- Cambios en Control_Bus_out para los tiempos del estado tres.
+- Se incluyó en el repositorio un archivo .py que es capaz de hacer las sumas y multiplicaciones que debe hacer la arquitectura del adder_tree para probar operaciones.
+
+00000000000000000000000101011101 

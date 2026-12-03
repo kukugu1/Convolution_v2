@@ -11,13 +11,13 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="193,709.155 ns"></ZoomStartTime>
-      <ZoomEndTime time="202,384.156 ns"></ZoomEndTime>
-      <Cursor1Time time="197,704.155 ns"></Cursor1Time>
+      <ZoomStartTime time="6,109.124 ns"></ZoomStartTime>
+      <ZoomEndTime time="6,284.625 ns"></ZoomEndTime>
+      <Cursor1Time time="6,229.624 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="236"></NameColumnWidth>
-      <ValueColumnWidth column_width="187"></ValueColumnWidth>
+      <ValueColumnWidth column_width="167"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="10" />
    <wvobject fp_name="/tb_Convolution/clk" type="logic">
@@ -236,7 +236,7 @@
          <obj_property name="label">Data_kernel[0:26][7:0]</obj_property>
          <obj_property name="CustomSignalColor">#FFFF00</obj_property>
          <obj_property name="UseCustomSignalColor">true</obj_property>
-         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
       </wvobject>
       <wvobject fp_name="/tb_Convolution/uut/Matrix_Registers/Data_out" type="array">
          <obj_property name="DisplayName">label</obj_property>
@@ -245,7 +245,7 @@
          <obj_property name="label">Data_matriz[0:24][7:0]</obj_property>
          <obj_property name="CustomSignalColor">#FFFF00</obj_property>
          <obj_property name="UseCustomSignalColor">true</obj_property>
-         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
       </wvobject>
    </wvobject>
    <wvobject fp_name="group159" type="group">
@@ -259,7 +259,7 @@
          <wvobject fp_name="/tb_Convolution/uut/Kernel_Mask/Registros" type="array">
             <obj_property name="ElementShortName">Registros[0:26][7:0]</obj_property>
             <obj_property name="ObjectShortName">Registros[0:26][7:0]</obj_property>
-            <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+            <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
             <obj_property name="CustomSignalColor">#FF00FF</obj_property>
             <obj_property name="UseCustomSignalColor">true</obj_property>
          </wvobject>
@@ -270,7 +270,7 @@
             <obj_property name="label">Salida_Mascara[0:26][7:0]</obj_property>
             <obj_property name="CustomSignalColor">#FF00FF</obj_property>
             <obj_property name="UseCustomSignalColor">true</obj_property>
-            <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+            <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
          </wvobject>
       </wvobject>
       <wvobject fp_name="group167" type="group">
@@ -280,7 +280,7 @@
          <wvobject fp_name="/tb_Convolution/uut/Matrix_Mask/Registros" type="array">
             <obj_property name="ElementShortName">Registros[0:24][7:0]</obj_property>
             <obj_property name="ObjectShortName">Registros[0:24][7:0]</obj_property>
-            <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+            <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
             <obj_property name="CustomSignalColor">#FF00FF</obj_property>
             <obj_property name="UseCustomSignalColor">true</obj_property>
             <obj_property name="Reversed">false</obj_property>
@@ -292,7 +292,7 @@
             <obj_property name="label">Salida_Mascara[0:26][7:0]</obj_property>
             <obj_property name="CustomSignalColor">#FF00FF</obj_property>
             <obj_property name="UseCustomSignalColor">true</obj_property>
-            <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+            <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
          </wvobject>
       </wvobject>
    </wvobject>
@@ -311,14 +311,14 @@
          <obj_property name="ObjectShortName">Registros_kernel[0:26][7:0]</obj_property>
          <obj_property name="CustomSignalColor">#A52A2A</obj_property>
          <obj_property name="UseCustomSignalColor">true</obj_property>
-         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
       </wvobject>
       <wvobject fp_name="/tb_Convolution/uut/AdderTree/Registros_matriz" type="array">
          <obj_property name="ElementShortName">Registros_matriz[0:26][7:0]</obj_property>
          <obj_property name="ObjectShortName">Registros_matriz[0:26][7:0]</obj_property>
          <obj_property name="CustomSignalColor">#A52A2A</obj_property>
          <obj_property name="UseCustomSignalColor">true</obj_property>
-         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
       </wvobject>
       <wvobject fp_name="/tb_Convolution/uut/AdderTree/P" type="array">
          <obj_property name="ElementShortName">P[0:26][15:0]</obj_property>
